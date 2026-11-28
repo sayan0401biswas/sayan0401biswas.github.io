@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sayan-biswas-app-v1';
+const CACHE_NAME = 'sayan-biswas-app-v2';
 const APP_SHELL = [
   './',
   './sayan-biswas.jpg',
@@ -34,9 +34,10 @@ self.addEventListener('fetch', event => {
 
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
 
+  // Always ask the network for the latest page; use cached HTML only offline.
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request)
+      fetch(new Request(request, { cache: 'no-store' }))
         .then(response => {
           if (response.ok) {
             const copy = response.clone();
@@ -49,16 +50,11 @@ self.addEventListener('fetch', event => {
     return;
   }
 
+  // Keep the app shell available offline, while allowing uncached assets to load.
   event.respondWith(
     caches.match(request).then(cached => {
       if (cached) return cached;
-      return fetch(request).then(response => {
-        if (response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
-        }
-        return response;
-      });
+      return fetch(request);
     })
   );
 });

@@ -665,12 +665,12 @@ Type <span class="term-accent">help</span> to see available commands.
     const terminalInput = document.querySelector('#terminal-input');
     const terminalOutput = document.querySelector('#terminal-output');
     const terminalCommands = {
-      help: 'Available commands:\\n  about      — quick introduction\\n  journey    — education timeline\\n  projects   — selected work\\n  skills     — current toolkit\\n  contact    — ways to connect\\n  clear      — clear this terminal',
+      help: 'Available commands:\n  about      — quick introduction\n  journey    — education timeline\n  projects   — selected work\n  skills     — current toolkit\n  contact    — ways to connect\n  clear      — clear this terminal',
       about: 'Sayan Biswas is a first-year B.Tech Computer Science & Engineering student at MAKAUT, West Bengal.',
-      journey: 'Education journey:\\n2020  — Class 10, UP Board\\n2022  — Class 12, Science, UP Board\\n2025  — B.Sc. in Science\\n2026–Now — B.Tech CSE at MAKAUT',
-      projects: 'Selected work:\\n• Personal portfolio — this website\\n• NOVAX — experimental personal assistant concept\\n• Student Management — learning project',
-      skills: 'Current toolkit:\\nC · Python · HTML · CSS · JavaScript\\nAlso exploring AI, teamwork and problem solving.',
-      contact: 'Email: sayan0401biswas@gmail.com\\nGitHub: github.com/sayan0401biswas\\nLinkedIn: linkedin.com/in/sayanbiswastech'
+      journey: 'Education journey:\n2020  — Class 10, UP Board\n2022  — Class 12, Science, UP Board\n2025  — B.Sc. in Science\n2026–Now — B.Tech CSE at MAKAUT',
+      projects: 'Selected work:\n• Personal portfolio — this website\n• NOVAX — experimental personal assistant concept\n• Student Management — learning project',
+      skills: 'Current toolkit:\nC · Python · HTML · CSS · JavaScript\nAlso exploring AI, teamwork and problem solving.',
+      contact: 'Email: sayan0401biswas@gmail.com\nGitHub: github.com/sayan0401biswas\nLinkedIn: linkedin.com/in/sayanbiswastech'
     };
     terminalForm.addEventListener('submit', event => {
       event.preventDefault();
@@ -681,8 +681,8 @@ Type <span class="term-accent">help</span> to see available commands.
         terminalInput.value = '';
         return;
       }
-      const response = terminalCommands[command] || 'Command not found: ' + command + '\\nType help to see the available commands.';
-      terminalOutput.textContent += '\\n\\nvisitor@web:~$ ' + command + '\\n' + response;
+      const response = terminalCommands[command] || 'Command not found: ' + command + '\nType help to see the available commands.';
+      terminalOutput.textContent += '\n\nvisitor@web:~$ ' + command + '\n' + response;
       terminalOutput.scrollTop = terminalOutput.scrollHeight;
       terminalInput.value = '';
     });

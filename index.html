@@ -344,6 +344,58 @@
     @media(max-width:820px){ .project-grid{grid-template-columns:1fr 1fr;} }
     @media(max-width:560px){ .project-grid,.learning-strip{grid-template-columns:1fr;} }
 
+
+    /* FUTURE LAYER: additive visual treatment; existing content remains untouched. */
+    :root {
+      --future-bg: #070b14;
+      --future-panel: rgba(14, 23, 40, .88);
+      --future-line: rgba(119, 161, 218, .22);
+      --future-cyan: #65e6f2;
+      --future-violet: #a78bfa;
+    }
+    .journey { position:relative; overflow:hidden; }
+    .journey::before { content:""; position:absolute; width:420px; height:420px; right:-230px; top:8%; border:1px solid rgba(79,131,194,.18); border-radius:50%; box-shadow:0 0 0 35px rgba(79,131,194,.035),0 0 0 70px rgba(79,131,194,.025); pointer-events:none; }
+    .timeline-card { position:relative; transition:border-color .25s ease,transform .25s ease,box-shadow .25s ease; }
+    .timeline-card:hover { transform:translateX(5px); border-color:rgba(79,131,194,.48); box-shadow:0 14px 34px rgba(21,34,56,.08); }
+    .timeline-item::before { box-shadow:0 0 0 5px rgba(79,131,194,.12),0 0 18px rgba(79,131,194,.38); }
+    .future-lab { position:relative; overflow:hidden; padding:86px 0; color:#eaf2ff; background:radial-gradient(ellipse at 12% 0%,rgba(36,105,154,.24),transparent 38%),radial-gradient(ellipse at 90% 85%,rgba(119,76,180,.2),transparent 36%),#070b14; }
+    .future-lab::before { content:""; position:absolute; inset:0; opacity:.22; pointer-events:none; background-image:linear-gradient(rgba(111,157,207,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(111,157,207,.12) 1px,transparent 1px); background-size:42px 42px; mask-image:linear-gradient(to bottom,black,transparent 92%); }
+    .future-lab .wrap { position:relative; z-index:1; }
+    .future-lab .eyebrow { color:var(--future-cyan); }
+    .future-lab .eyebrow::before { background:var(--future-cyan); box-shadow:0 0 12px var(--future-cyan); }
+    .future-lab .section-head h2 { color:#f3f7ff; }
+    .future-lab .section-head>p { color:#9aabc3; }
+    .future-grid-ui { display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:stretch; }
+    .future-window { min-width:0; overflow:hidden; border:1px solid var(--future-line); border-radius:20px; background:linear-gradient(145deg,rgba(18,31,52,.96),rgba(8,14,26,.96)); box-shadow:0 24px 70px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.04); }
+    .window-bar { display:flex; align-items:center; gap:8px; padding:14px 17px; border-bottom:1px solid var(--future-line); color:#8ea4c1; font:600 .75rem ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.06em; text-transform:uppercase; }
+    .window-dot { width:8px; height:8px; border-radius:50%; background:#ff6e7a; box-shadow:16px 0 #f5c66a,32px 0 #62d6a5; margin-right:30px; }
+    .window-status { margin-left:auto; color:#65d9b0; }
+    .terminal-body { min-height:320px; padding:20px; font: .84rem/1.8 ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .terminal-output { min-height:230px; max-height:270px; overflow:auto; color:#b8c9df; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .terminal-output .term-accent { color:var(--future-cyan); }
+    .terminal-form { display:flex; align-items:center; gap:9px; padding-top:12px; border-top:1px solid var(--future-line); }
+    .terminal-prompt { color:var(--future-cyan); }
+    .terminal-input { min-width:0; flex:1; color:#f0f6ff; background:transparent; border:0; outline:0; font:inherit; }
+    .terminal-input::placeholder { color:#647891; }
+    .terminal-run { padding:7px 12px; color:#061018; background:var(--future-cyan); border:0; border-radius:8px; font:700 .75rem ui-monospace,monospace; cursor:pointer; }
+    .assistant-body { display:flex; flex-direction:column; min-height:320px; padding:19px; }
+    .assistant-intro { display:flex; align-items:center; gap:12px; margin-bottom:15px; }
+    .assistant-avatar { display:grid; place-items:center; width:42px; height:42px; flex:0 0 42px; color:#07111c; background:linear-gradient(135deg,var(--future-cyan),var(--future-violet)); border-radius:14px; font-size:1.15rem; box-shadow:0 0 25px rgba(101,230,242,.2); }
+    .assistant-intro strong { display:block; color:#edf5ff; font-size:.95rem; }
+    .assistant-intro small { color:#81d9b7; font-size:.72rem; }
+    .assistant-log { display:flex; flex:1; flex-direction:column; gap:10px; min-height:150px; max-height:205px; overflow:auto; padding:2px 2px 12px; }
+    .assistant-msg { max-width:94%; padding:11px 13px; color:#c3d2e6; background:rgba(112,145,187,.11); border:1px solid rgba(112,145,187,.13); border-radius:12px 12px 12px 3px; font-size:.82rem; line-height:1.55; white-space:pre-wrap; }
+    .assistant-msg.user { align-self:flex-end; color:#eafaff; background:rgba(70,173,191,.15); border-color:rgba(101,230,242,.2); border-radius:12px 12px 3px 12px; }
+    .assistant-suggestions { display:flex; flex-wrap:wrap; gap:7px; margin:8px 0 12px; }
+    .assistant-suggestions button { padding:7px 10px; color:#9edce4; background:rgba(101,230,242,.07); border:1px solid rgba(101,230,242,.2); border-radius:999px; font-size:.7rem; cursor:pointer; }
+    .assistant-form { display:flex; gap:8px; padding-top:12px; border-top:1px solid var(--future-line); }
+    .assistant-input { min-width:0; flex:1; padding:11px 12px; color:#edf5ff; background:#080f1c; border:1px solid var(--future-line); border-radius:10px; font:inherit; font-size:.8rem; }
+    .assistant-input::placeholder { color:#71849d; }
+    .assistant-send { padding:0 15px; color:#07111c; background:linear-gradient(135deg,var(--future-cyan),#a6f2d8); border:0; border-radius:10px; font-weight:800; cursor:pointer; }
+    .future-note { margin:12px 0 0; color:#71849d; font-size:.7rem; line-height:1.5; }
+    @media(max-width:820px){ .future-grid-ui{grid-template-columns:1fr;} .future-lab{padding:68px 0;} }
+    @media(max-width:560px){ .terminal-body,.assistant-body{padding:15px;} .terminal-body{min-height:290px;} .assistant-body{min-height:300px;} }
+
   </style>
 </head>
 <body>
@@ -357,6 +409,8 @@
         <a href="#journey">Journey</a>
         <a href="#studies">Education</a>
         <a href="#projects">Projects</a>
+        <a href="#terminal">Terminal</a>
+        <a href="#ask-sayan">Ask Sayan</a>
         <a href="#life">Interests</a>
         <a href="#dreams">Goals</a>
         <a class="nav-cta" href="#contact">Contact <span aria-hidden="true">↗</span></a>
@@ -524,6 +578,51 @@
       </div>
     </section>
 
+
+    <section class="future-lab" id="terminal">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Interactive layer · 01</span><h2>Enter SayanOS.</h2></div>
+          <p>A little playground for curious visitors. Explore the portfolio through a terminal, or ask the built-in guide a question.</p>
+        </div>
+        <div class="future-grid-ui">
+          <article class="future-window reveal" aria-label="Interactive portfolio terminal">
+            <div class="window-bar"><span class="window-dot"></span> sayan@portfolio:~ <span class="window-status">● ONLINE</span></div>
+            <div class="terminal-body">
+              <div class="terminal-output" id="terminal-output" aria-live="polite"><span class="term-accent">SAYANOS [Version 1.0]</span>
+Welcome, explorer.
+Type <span class="term-accent">help</span> to see available commands.
+
+> System ready. Portfolio interface loaded.</div>
+              <form class="terminal-form" id="terminal-form">
+                <span class="terminal-prompt">visitor@web:~$</span>
+                <input class="terminal-input" id="terminal-input" type="text" autocomplete="off" spellcheck="false" aria-label="Terminal command" placeholder="Type a command...">
+                <button class="terminal-run" type="submit">RUN ↵</button>
+              </form>
+            </div>
+          </article>
+          <article class="future-window reveal" id="ask-sayan" aria-label="Ask Sayan portfolio guide">
+            <div class="window-bar"><span class="window-dot"></span> ask-sayan.assistant <span class="window-status">● READY</span></div>
+            <div class="assistant-body">
+              <div class="assistant-intro"><span class="assistant-avatar">✳</span><div><strong>Ask Sayan</strong><small>Portfolio knowledge guide · Available offline</small></div></div>
+              <div class="assistant-log" id="assistant-log" aria-live="polite"><div class="assistant-msg">Hey! I'm the portfolio guide. Ask me about Sayan's education, interests, projects, or skills.</div></div>
+              <div class="assistant-suggestions">
+                <button type="button" data-question="Tell me about Sayan">About Sayan</button>
+                <button type="button" data-question="What projects has Sayan made?">Projects</button>
+                <button type="button" data-question="What is Sayan learning?">Skills</button>
+                <button type="button" data-question="How can I contact Sayan?">Contact</button>
+              </div>
+              <form class="assistant-form" id="assistant-form">
+                <input class="assistant-input" id="assistant-input" type="text" maxlength="220" aria-label="Ask a question" placeholder="Ask something about Sayan...">
+                <button class="assistant-send" type="submit" aria-label="Send question">➤</button>
+              </form>
+              <p class="future-note">This is an offline, rule-based portfolio guide—not a connected generative AI service. It only answers from the information shown on this website.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="contact" id="contact">
       <div class="wrap">
         <div class="section-head reveal">
@@ -558,7 +657,73 @@
       menuButton.setAttribute('aria-label', 'Open navigation menu');
       menuButton.textContent = '☰';
     }));
+
     document.querySelector('#year').textContent = new Date().getFullYear();
+
+    // Portfolio terminal: local commands only; no server or account access.
+    const terminalForm = document.querySelector('#terminal-form');
+    const terminalInput = document.querySelector('#terminal-input');
+    const terminalOutput = document.querySelector('#terminal-output');
+    const terminalCommands = {
+      help: 'Available commands:\\n  about      — quick introduction\\n  journey    — education timeline\\n  projects   — selected work\\n  skills     — current toolkit\\n  contact    — ways to connect\\n  clear      — clear this terminal',
+      about: 'Sayan Biswas is a first-year B.Tech Computer Science & Engineering student at MAKAUT, West Bengal.',
+      journey: 'Education journey:\\n2020  — Class 10, UP Board\\n2022  — Class 12, Science, UP Board\\n2025  — B.Sc. in Science\\n2026–Now — B.Tech CSE at MAKAUT',
+      projects: 'Selected work:\\n• Personal portfolio — this website\\n• NOVAX — experimental personal assistant concept\\n• Student Management — learning project',
+      skills: 'Current toolkit:\\nC · Python · HTML · CSS · JavaScript\\nAlso exploring AI, teamwork and problem solving.',
+      contact: 'Email: sayan0401biswas@gmail.com\\nGitHub: github.com/sayan0401biswas\\nLinkedIn: linkedin.com/in/sayanbiswastech'
+    };
+    terminalForm.addEventListener('submit', event => {
+      event.preventDefault();
+      const command = terminalInput.value.trim().toLowerCase();
+      if (!command) return;
+      if (command === 'clear') {
+        terminalOutput.textContent = 'Terminal cleared. Type help to see available commands.';
+        terminalInput.value = '';
+        return;
+      }
+      const response = terminalCommands[command] || 'Command not found: ' + command + '\\nType help to see the available commands.';
+      terminalOutput.textContent += '\\n\\nvisitor@web:~$ ' + command + '\\n' + response;
+      terminalOutput.scrollTop = terminalOutput.scrollHeight;
+      terminalInput.value = '';
+    });
+
+    // Offline portfolio Q&A guide, grounded only in the published page.
+    const assistantForm = document.querySelector('#assistant-form');
+    const assistantInput = document.querySelector('#assistant-input');
+    const assistantLog = document.querySelector('#assistant-log');
+    function answerPortfolioQuestion(question) {
+      const q = question.toLowerCase();
+      if (/project|build|made|work|novax/.test(q)) return 'Sayan’s showcased work includes his personal portfolio, NOVAX (an experimental personal assistant concept), and a Student Management learning project. You can explore his GitHub at github.com/sayan0401biswas.';
+      if (/skill|learn|language|program|code|tech/.test(q)) return 'Sayan is currently learning C and Python, exploring frontend development, and practising HTML, CSS and JavaScript. He is also interested in AI and problem solving.';
+      if (/journey|education|college|study|school|makaut|degree/.test(q)) return 'Sayan completed Class 10 in 2020 and Class 12 (Science) in 2022 under UP Board, pursued B.Sc. in Science, and is now a first-year B.Tech CSE student at MAKAUT, West Bengal.';
+      if (/contact|email|reach|linkedin|github/.test(q)) return 'You can reach Sayan at sayan0401biswas@gmail.com, visit github.com/sayan0401biswas, or connect on linkedin.com/in/sayanbiswastech.';
+      if (/interest|hobby|music|cricket|virat/.test(q)) return 'Outside academics, Sayan enjoys music (especially Arijit Singh and Anuv Jain), cricket, Team India, and frontend development.';
+      if (/who|about|sayan|introduce/.test(q)) return 'Sayan Biswas is a first-year B.Tech Computer Science & Engineering student at MAKAUT, West Bengal. He is interested in programming, frontend development, AI, and building useful digital experiences.';
+      if (/hello|hi|hey/.test(q)) return 'Hello! Ask me about Sayan’s education, projects, skills, interests, or contact details.';
+      return 'I can help with questions about Sayan’s education, projects, skills, interests, or contact details. Try asking: “What projects has Sayan made?”';
+    }
+    function sendAssistantQuestion(question) {
+      const clean = question.trim();
+      if (!clean) return;
+      const userMessage = document.createElement('div');
+      userMessage.className = 'assistant-msg user';
+      userMessage.textContent = clean;
+      assistantLog.appendChild(userMessage);
+      const reply = document.createElement('div');
+      reply.className = 'assistant-msg';
+      reply.textContent = answerPortfolioQuestion(clean);
+      assistantLog.appendChild(reply);
+      assistantLog.scrollTop = assistantLog.scrollHeight;
+    }
+    assistantForm.addEventListener('submit', event => {
+      event.preventDefault();
+      sendAssistantQuestion(assistantInput.value);
+      assistantInput.value = '';
+    });
+    document.querySelectorAll('.assistant-suggestions button').forEach(button => {
+      button.addEventListener('click', () => sendAssistantQuestion(button.dataset.question || ''));
+    });
+
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {

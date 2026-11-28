@@ -396,6 +396,41 @@
     @media(max-width:820px){ .future-grid-ui{grid-template-columns:1fr;} .future-lab{padding:68px 0;} }
     @media(max-width:560px){ .terminal-body,.assistant-body{padding:15px;} .terminal-body{min-height:290px;} .assistant-body{min-height:300px;} }
 
+  
+    /* 3D depth upgrade — intentionally inherits the website's existing colours. */
+    .hero-art { perspective:1100px; transform-style:preserve-3d; }
+    .profile-card { transform-style:preserve-3d; transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease; }
+    .profile-card:hover { transform:rotateY(-7deg) rotateX(4deg) translateZ(18px); }
+    .float-tag { transform:translateZ(42px); }
+    .button,.chip,.skill-pills span,.project-status { transform-style:preserve-3d; transition:transform .25s ease,box-shadow .25s ease; }
+    .button:hover,.chip:hover,.skill-pills span:hover { transform:translateY(-4px) translateZ(10px) rotateX(5deg); }
+    .about-grid,.study-grid,.life-grid,.project-grid,.future-grid,.future-grid-ui,.learning-strip { perspective:1400px; }
+    .study-card,.life-card,.project-card,.future-card,.future-window,.learning-panel,.timeline-card {
+      transform-style:preserve-3d;
+      backface-visibility:hidden;
+      transition:transform .38s cubic-bezier(.2,.7,.2,1),box-shadow .38s ease,border-color .38s ease;
+      will-change:transform;
+    }
+    .study-card:hover,.life-card:hover,.project-card:hover,.future-card:hover,.future-window:hover,.learning-panel:hover {
+      transform:translateY(-8px) rotateX(3deg) rotateY(-2deg) translateZ(12px);
+      box-shadow:0 24px 48px rgba(0,0,0,.14);
+    }
+    .study-card > *, .life-card > *, .project-card > *, .future-card > *, .future-window > *, .learning-panel > *, .timeline-card > * {
+      transform:translateZ(12px);
+    }
+    .project-icon,.card-icon,.life-number,.assistant-avatar { transform:translateZ(28px); }
+    .timeline-card:hover { transform:translateX(5px) translateZ(12px) rotateY(-1.5deg); }
+    .future-window:hover { border-color:var(--future-line); }
+    .hero { perspective:1600px; }
+    .hero-grid { transform-style:preserve-3d; }
+    .hero-text { transform:translateZ(24px); }
+    @media(hover:none),(prefers-reduced-motion:reduce) {
+      .profile-card:hover,.study-card:hover,.life-card:hover,.project-card:hover,.future-card:hover,.future-window:hover,.learning-panel:hover,.button:hover,.chip:hover,.skill-pills span:hover {
+        transform:none;
+      }
+      .study-card,.life-card,.project-card,.future-card,.future-window,.learning-panel,.profile-card { will-change:auto; }
+    }
+
   </style>
 </head>
 <body>
@@ -659,6 +694,23 @@ Type <span class="term-accent">help</span> to see available commands.
     }));
 
     document.querySelector('#year').textContent = new Date().getFullYear();
+
+
+    // Subtle pointer-driven 3D tilt. Uses existing card colours and disables on touch/reduced-motion.
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('.study-card,.life-card,.project-card,.future-card,.future-window,.learning-panel,.profile-card').forEach(card => {
+        card.addEventListener('pointermove', event => {
+          const rect = card.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width;
+          const y = (event.clientY - rect.top) / rect.height;
+          const tiltY = (x - .5) * 7;
+          const tiltX = (.5 - y) * 7;
+          card.style.transform = 'perspective(900px) rotateX(' + tiltX.toFixed(2) + 'deg) rotateY(' + tiltY.toFixed(2) + 'deg) translateY(-5px)';
+        });
+        card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+      });
+    }
 
     // Portfolio terminal: local commands only; no server or account access.
     const terminalForm = document.querySelector('#terminal-form');

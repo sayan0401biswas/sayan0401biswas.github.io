@@ -323,6 +323,27 @@
       .timeline-date { font-size: .75rem; }
       .timeline-card { padding: 18px; }
     }
+
+    /* Added portfolio sections — original sections and styling remain intact. */
+    .projects { background: #f7f5ee; }
+    .project-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .project-card { display:flex; flex-direction:column; min-height:260px; padding:25px; background:var(--card); border:1px solid var(--line); border-radius:19px; transition:transform .2s ease, box-shadow .2s ease; }
+    .project-card:hover { transform:translateY(-4px); box-shadow:var(--shadow); }
+    .project-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:28px; }
+    .project-icon { display:grid; place-items:center; width:46px; height:46px; border-radius:14px; background:#e9efe3; font-size:1.35rem; }
+    .project-status { padding:6px 10px; color:var(--green); background:#edf3e8; border-radius:999px; font-size:.7rem; font-weight:700; }
+    .project-card h3 { margin-bottom:9px; font-size:1.3rem; }
+    .project-card p { flex:1; margin-bottom:18px; color:var(--muted); font-size:.9rem; }
+    .project-link { display:inline-flex; align-items:center; gap:8px; color:var(--green); font-size:.84rem; font-weight:700; }
+    .learning-strip { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .learning-panel { padding:26px; background:#eeefe6; border-radius:19px; }
+    .learning-panel h3 { margin:0 0 12px; font-size:1.25rem; }
+    .learning-panel p { margin:0; color:var(--muted); font-size:.92rem; }
+    .skill-pills { display:flex; flex-wrap:wrap; gap:9px; margin-top:17px; }
+    .skill-pills span { padding:7px 11px; border:1px solid #dfe3d6; border-radius:999px; background:#fffefa; color:var(--green); font-size:.78rem; font-weight:700; }
+    @media(max-width:820px){ .project-grid{grid-template-columns:1fr 1fr;} }
+    @media(max-width:560px){ .project-grid,.learning-strip{grid-template-columns:1fr;} }
+
   </style>
 </head>
 <body>
@@ -335,6 +356,7 @@
         <a href="#about">About</a>
         <a href="#journey">Journey</a>
         <a href="#studies">Education</a>
+        <a href="#projects">Projects</a>
         <a href="#life">Interests</a>
         <a href="#dreams">Goals</a>
         <a class="nav-cta" href="#contact">Contact <span aria-hidden="true">↗</span></a>
@@ -447,6 +469,57 @@
         <div class="future-grid">
           <article class="future-card reveal"><span class="future-label">Current focus</span><h3>Strengthen my CSE foundation</h3><p>Build a strong understanding of computer science, develop my programming skills in C and Python, and learn through practical work.</p><div class="star-row" aria-hidden="true">✦ ✦ ✦</div></article>
           <article class="future-card reveal"><span class="future-label">A childhood dream</span><h3>A future in computer science</h3><p>Studying Computer Science and Engineering has been a childhood dream. Now I'm working toward it through my B.Tech journey, step by step.</p><div class="star-row" aria-hidden="true">✦ ✦ ✦</div></article>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="projects" id="projects">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Selected work</span><h2>Things I'm building.</h2></div>
+          <p>A growing collection of experiments, learning projects, and ideas. I'll keep adding as I build and ship more.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project-card reveal">
+            <div class="project-top"><span class="project-icon">✦</span><span class="project-status">Live website</span></div>
+            <h3>Personal Portfolio</h3>
+            <p>This website — my online space to share my journey, learning, and work as a CSE student.</p>
+            <a class="project-link" href="https://github.com/sayan0401biswas/sayan0401biswas.github.io" target="_blank" rel="noopener noreferrer">View source code ↗</a>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-top"><span class="project-icon">⌘</span><span class="project-status">In development</span></div>
+            <h3>NOVAX</h3>
+            <p>An experimental personal assistant concept focused on a clean interface and useful everyday interactions.</p>
+            <a class="project-link" href="https://github.com/sayan0401biswas" target="_blank" rel="noopener noreferrer">Explore my GitHub ↗</a>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-top"><span class="project-icon">▦</span><span class="project-status">Learning project</span></div>
+            <h3>Student Management</h3>
+            <p>Exploring how a student-focused application can bring records, information, and simple workflows together.</p>
+            <a class="project-link" href="https://github.com/sayan0401biswas" target="_blank" rel="noopener noreferrer">Explore my GitHub ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="learning">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Always learning</span><h2>My current toolkit.</h2></div>
+          <p>I'm developing my skills step by step through coursework, experiments, and hands-on practice.</p>
+        </div>
+        <div class="learning-strip">
+          <article class="learning-panel reveal">
+            <h3>Programming &amp; web</h3>
+            <p>Building fundamentals and gradually turning ideas into working projects.</p>
+            <div class="skill-pills"><span>C</span><span>Python</span><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+          </article>
+          <article class="learning-panel reveal">
+            <h3>Beyond the code</h3>
+            <p>Interested in AI, student communities, technology events, collaboration, and creating useful digital experiences.</p>
+            <div class="skill-pills"><span>AI exploration</span><span>Teamwork</span><span>Problem solving</span></div>
+          </article>
         </div>
       </div>
     </section>
